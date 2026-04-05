@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enzo Sales | Landing Pages que Vendem de Verdade</title>
+<meta name="description" content="Landing pages profissionais por R$500. Você define o estilo, eu crio com estratégia de vendas. Prévia gratuita antes de pagar.">
+<!-- OG Tags para compartilhamento social (ADICIONADO) -->
+<meta property="og:title" content="Enzo Sales | Landing Pages que Vendem de Verdade">
+<meta property="og:description" content="Landing pages profissionais por R$500. Prévia gratuita antes de pagar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enzosales.com.br">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- FONTE ATUALIZADA: Syne (display moderno) + DM Sans (corpo limpo) — mais único que Inter/Space Grotesk -->
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --primary:       #08111f;
+  --primary-light: #0f1e35;
+  --surface:       rgba(255,255,255,.04);
+  --surface-hover: rgba(255,255,255,.07);
+  --border:        rgba(255,255,255,.08);
+  --border-focus:  rgba(0,102,255,.4);
+  --accent:        #0066ff;
+  --accent-light:  #4d8fff;
+  --accent-dim:    rgba(0,102,255,.12);
+  --white:         #ffffff;
+  --g300:          #cbd5e1;
+  --g400:          #94a3b8;
+  --g500:          #64748b;
+  --g600:          #475569;
+  --g800:          #1e293b;
+  --g900:          #0f172a;
+  --success:       #10b981;
+  --warning:       #f59e0b;
+  --danger:        #ef4444;
+  --g-hero:        linear-gradient(145deg,#08111f 0%,#0f1e35 55%,#08111f 100%);
+  --g-accent:      linear-gradient(135deg,#0055dd 0%,#3d8bff 100%);
+  --glow:          0 0 50px rgba(0,102,255,.25);
+  --glow-sm:       0 0 25px rgba(0,102,255,.2);
+  --radius-sm:     12px;
+  --radius:        20px;
+  --radius-lg:     28px;
+  --transition:    .3s cubic-bezier(.4,0,.2,1);
+
+  /* Tipografia atualizada */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Configs de contato (fácil manutenção) */
+  --wa-number:    5533997036672;
+  --email:        contato@enzosales.com.br;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* Motion preference — respeita usuário (ADICIONADO) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  html { scroll-behavior:auto; }
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--primary);
+  color: #fff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* cursor:none ativado via JS apenas em desktop (CORRIGIDO) */
+}
+
+body.has-custom-cursor { cursor: none; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+a { color: inherit; text-decoration: none; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--primary); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+::selection { background: var(--accent); color: #fff; }
+
+/* ═══════════════════════════════════════════
+   CURSOR CUSTOMIZADO
+═══════════════════════════════════════════ */
+#cur {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .25s, height .25s, opacity .25s;
+}
+#cur-ring {
+  position: fixed;
+  width: 34px; height: 34px;
+  border: 1.5px solid rgba(0,102,255,.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width .3s, height .3s, opacity .3s, border-color .3s;
+}
+/* Estado "grow" — cursor sobre elemento interativo */
+body.cursor-grow #cur { width: 46px; height: 46px; opacity: .1; background: var(--accent); }
+body.cursor-grow #cur-ring { width: 0; height: 0; opacity: 0; }
+
+/* ═══════════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════════ */
+#pbar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px; width: 0%;
+  background: var(--g-accent);
+  z-index: 9997;
+  box-shadow: 0 0 10px var(--accent);
+  transition: width .1s linear;
+  border-radius: 0 3px 3px 0;
+}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  background: rgba(8,17,31,.75);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  transition: padding var(--transition), background var(--transition);
+}
+.navbar.scrolled { padding: .65rem 2rem; background: rgba(8,17,31,.97); }
+
+.nav-wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  letter-spacing: -.02em;
+}
+.logo span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--g400);
+  font-size: .88rem;
+  font-weight: 500;
+  transition: color var(--transition);
+  position: relative;
+  padding-bottom: 3px;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--accent);
+  transition: width var(--transition);
+  border-radius: 2px;
+}
+.nav-links a:hover,
+.nav-links a.active { color: #fff; }
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+.nav-cta {
+  background: var(--g-accent);
+  color: #fff;
+  padding: .7rem 1.4rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: .88rem;
+  transition: all var(--transition);
+  box-shadow: 0 4px 18px rgba(0,102,255,.3);
+}
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,102,255,.5);
+}
+
+/* Botão mobile hamburger */
+.mob-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--g-hero);
+  padding: 6rem 2rem 4rem;
+}
+
+/* Overlay de ruído sutil (textura premium) */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 2;
+  opacity: .4;
+}
+
+#pcanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-body {
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: rgba(0,102,255,.1);
+  border: 1px solid rgba(0,102,255,.3);
+  padding: .5rem 1.1rem;
+  border-radius: 50px;
+  font-size: .82rem;
+  color: var(--accent-light);
+  margin-bottom: 2rem;
+  /* opacity/transform controlados via GSAP — sem valor inicial no CSS */
+}
+
+.hero-title {
+  font-size: clamp(2.4rem,5.8vw,4.4rem);
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  letter-spacing: -.03em;
+}
+.hero-title .hl {
+  color: var(--accent-light);
+}
+.title-line {
+  display: inline-block;
+  animation: titleReveal .9s cubic-bezier(.16,1,.3,1) both;
+}
+.title-line:nth-child(1) { animation-delay: .1s; }
+.title-line:nth-child(3) { animation-delay: .3s; }
+@keyframes titleReveal {
+  from { opacity: 0; transform: translateY(55px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* NÃO existe mais .gsap-ready override — CSS é a única fonte da verdade */
+
+.hero-sub {
+  font-size: clamp(.95rem,1.8vw,1.2rem);
+  color: var(--g300);
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  margin-top: 4rem;
+  flex-wrap: wrap;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  display: block;
+  line-height: 1;
+  margin-bottom: .3rem;
+  letter-spacing: -.04em;
+}
+.stat-lbl { font-size: .82rem; color: var(--g400); font-weight: 400; }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  color: var(--g500);
+  z-index: 3;
+  animation: bounce 2.2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn-p, .btn-s, .btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: 1rem 2.2rem;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: .97rem;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  border: none;
+  /* Cursor gerenciado via JS para desktop, padrão para mobile */
+}
+
+/* Efeito shimmer nos botões primários */
+.btn-p::before, .btn-wa::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  transition: left .55s ease;
+}
+.btn-p:hover::before, .btn-wa:hover::before { left: 100%; }
+
+.btn-p {
+  background: var(--g-accent);
+  color: #fff;
+  box-shadow: 0 4px 22px rgba(0,102,255,.4);
+}
+.btn-p:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(0,102,255,.55);
+}
+
+.btn-s {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,.2);
+}
+.btn-s:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  transform: translateY(-3px);
+}
+
+.btn-wa {
+  background: linear-gradient(135deg,#25d366,#1da851);
+  color: #fff;
+  box-shadow: 0 4px 22px rgba(37,211,102,.35);
+}
+.btn-wa:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(37,211,102,.55);
+}
+
+/* ═══════════════════════════════════════════
+   SEÇÕES GERAIS
+═══════════════════════════════════════════ */
+section { padding: 6rem 2rem; }
+.cnt { max-width: 1200px; margin: 0 auto; }
+
+.sec-hdr {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 4rem;
+}
+.sec-tag {
+  display: inline-block;
+  background: var(--accent-dim);
+  color: var(--accent-light);
+  padding: .35rem 1rem;
+  border-radius: 50px;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(0,102,255,.2);
+}
+.sec-ttl {
+  font-size: clamp(1.8rem,3.5vw,2.8rem);
+  margin-bottom: .85rem;
+  color: #fff;
+  letter-spacing: -.03em;
+}
+.sec-sub {
+  font-size: 1.05rem;
+  color: var(--g400);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* ═══════════════════════════════════════════
+   SEÇÃO: PROBLEMA
+═══════════════════════════════════════════ */
+.pain-sec { background: linear-gradient(180deg,var(--primary) 0%,var(--primary-light) 100%); }
+
+.pain-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(290px,1fr)); gap: 1.5rem; }
+
+.pain-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.pain-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--g-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+  border-radius: 3px 3px 0 0;
+}
+.pain-card:hover { border-color: var(--border-focus); box-shadow: var(--glow-sm); transform: translateY(-8px) !important; }
+.pain-card:hover::before { transform: scaleX(1); }
+
+.pain-ico {
+  width: 56px; height: 56px;
+  background: rgba(239,68,68,.12);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.25rem;
+  color: var(--danger);
+}
+.pain-card h3 { font-size: 1.15rem; margin-bottom: .75rem; color: #fff; }
+.pain-card p { color: var(--g300); font-size: .92rem; line-height: 1.7; }
+
+/* ═══════════════════════════════════════════
+   SEÇÃO: SOLUÇÃO
+═══════════════════════════════════════════ */
+.sol-sec { background: var(--primary); }
+
+.sol-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.sol-vis {
+  opacity: 0;
+  transform: translateX(50px);
+  /* CORRIGIDO: removido animation:float do CSS — GSAP controla transform.
+     Float agora via GSAP após reveal. */
+}
+
+.sol-steps { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.step {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateX(-30px);
+  padding: 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background var(--transition), border-color var(--transition);
+}
+.step:hover { background: var(--surface); border-color: var(--border); }
+.step-n {
+  width: 48px; height: 48px;
+  background: var(--g-accent);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0,102,255,.3);
+}
+.step-c h4 { font-size: 1.05rem; margin-bottom: .4rem; color: #fff; }
+.step-c p { color: var(--g400); font-size: .9rem; line-height: 1.6; }
+
+.sol-card {
+  background: linear-gradient(135deg,#0f1e35,#0a1628);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: 0 30px 60px -12px rgba(0,0,0,.6);
+  position: relative;
+}
+
+.sol-row {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .9rem 1rem;
+  background: rgba(255,255,255,.05);
+  border-radius: var(--radius-sm);
+  margin-bottom: .75rem;
+  border: 1px solid rgba(255,255,255,.06);
+  transition: background var(--transition);
+}
+.sol-row:hover { background: rgba(255,255,255,.08); }
+.sol-row:last-child { margin-bottom: 0; }
+
+.sol-ico {
+  width: 40px; height: 40px;
+  background: var(--g-accent);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.sol-row-lbl { font-size: .8rem; color: var(--g400); margin-bottom: .1rem; }
+.sol-row-val { font-weight: 600; font-size: .95rem; }
+
+.sol-note {
+  margin-top: 1rem;
+  font-size: .85rem;
+  color: var(--g400);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.sol-badge {
+  position: absolute;
+  bottom: -18px; right: -18px;
+  background: var(--g-accent);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(0,102,255,.45);
+  text-align: center;
+}
+.sol-badge .price { font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; line-height: 1; }
+.sol-badge .lbl { font-size: .75rem; opacity: .85; margin-top: .2rem; }
+
+/* ═══════════════════════════════════════════
+   SEÇÃO: NEGÓCIO
+═══════════════════════════════════════════ */
+.biz-sec {
+  background: linear-gradient(135deg,#05101e 0%,#08111f 50%,#0f1e35 100%);
+  overflow: hidden;
+  position: relative;
+}
+.biz-sec::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle,rgba(0,102,255,.08) 0%,transparent 65%);
+  pointer-events: none;
+}
+
+.biz-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(290px,1fr)); gap: 1.5rem; }
+
+.biz-card {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(0,102,255,.12);
+  border-radius: var(--radius);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.biz-card:hover { border-color: rgba(0,102,255,.38); box-shadow: 0 0 30px rgba(0,102,255,.12); }
+.biz-card:hover .biz-ico { background: rgba(0,102,255,.22); transform: scale(1.08); }
+
+.biz-num {
+  position: absolute; top: 1rem; right: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 3.5rem; font-weight: 800;
+  color: rgba(0,102,255,.06);
+  line-height: 1;
+  pointer-events: none; user-select: none;
+}
+.biz-ico {
+  width: 52px; height: 52px;
+  background: rgba(0,102,255,.1);
+  border: 1px solid rgba(0,102,255,.22);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.1rem;
+  color: var(--accent-light);
+  transition: background var(--transition), transform var(--transition);
+}
+.biz-ico svg { width: 22px; height: 22px; }
+.biz-card h3 { font-size: 1.05rem; margin-bottom: .6rem; color: #fff; }
+.biz-card p { color: var(--g300); font-size: .88rem; line-height: 1.65; }
+
+.biz-stat {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255,255,255,.06);
+  display: flex; align-items: center; gap: .6rem;
+}
+.biz-sn { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.biz-sl { font-size: .75rem; color: var(--g500); line-height: 1.35; }
+
+.biz-cta { text-align: center; margin-top: 3.5rem; opacity: 0; transform: translateY(24px); }
+
+/* ═══════════════════════════════════════════
+   SEÇÃO: DIFERENCIAIS
+═══════════════════════════════════════════ */
+.diff-sec { background: linear-gradient(180deg,var(--primary-light) 0%,var(--primary) 100%); }
+
+.diff-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(270px,1fr)); gap: 1.5rem; }
+
+.diff-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px) scale(.98);
+  transition: all var(--transition);
+}
+.diff-card:hover {
+  transform: translateY(-8px) scale(1.02) !important;
+  background: var(--surface-hover);
+  box-shadow: var(--glow);
+  border-color: var(--border-focus);
+}
+.diff-card:hover .diff-ico { transform: scale(1.1) rotate(-4deg); }
+
+.diff-ico {
+  width: 80px; height: 80px;
+  background: var(--g-accent);
+  border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 8px 28px rgba(0,102,255,.3);
+  transition: transform var(--transition);
+}
+.diff-card h3 { font-size: 1.15rem; margin-bottom: .75rem; color: #fff; }
+.diff-card p { color: var(--g300); font-size: .9rem; line-height: 1.7; }
+
+/* ═══════════════════════════════════════════
+   SEÇÃO: PREÇO
+═══════════════════════════════════════════ */
+.price-sec { background: var(--primary); }
+
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.p-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.p-card.enzo {
+  background: rgba(0,102,255,.05);
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+.p-card.enzo::before {
+  content: 'RECOMENDADO';
+  position: absolute; top: -13px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--g-accent);
+  padding: .35rem 1.4rem;
+  border-radius: 50px;
+  font-size: .72rem; font-weight: 700; letter-spacing: 1.5px;
+}
+
+.p-card h3 { font-size: 1.4rem; margin-bottom: .85rem; color: #fff; }
+.p-price {
+  font-family: var(--font-display);
+  font-size: 3.2rem; font-weight: 800;
+  color: #fff; margin-bottom: .4rem;
+  letter-spacing: -.04em;
+}
+.p-price span { font-size: .95rem; color: var(--g500); font-weight: 400; font-family: var(--font-body); }
+.p-card.enzo .p-price { color: var(--accent); }
+
+.p-feats { list-style: none; margin: 1.75rem 0; text-align: left; }
+.p-feats li {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .7rem 0;
+  color: var(--g400); font-size: .9rem;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.p-feats li:last-child { border-bottom: none; }
+.p-feats li svg { width: 18px; height: 18px; flex-shrink: 0; }
+.p-card.market .p-feats li svg { color: var(--danger); }
+.p-card.enzo .p-feats li svg { color: var(--success); }
+
+.save-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(16,185,129,.1);
+  border: 1px solid rgba(16,185,129,.25);
+  color: var(--success);
+  padding: .7rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600; font-size: .88rem;
+  margin-top: 2rem;
+}
+
+/* ═══════════════════════════════════════════
+   SEÇÃO: DEPOIMENTOS
+═══════════════════════════════════════════ */
+.test-sec { background: linear-gradient(180deg,var(--primary) 0%,var(--primary-light) 100%); }
+
+.test-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap: 1.5rem; }
+
+.test-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all var(--transition);
+}
+.test-card:hover { border-color: rgba(0,102,255,.2); transform: translateY(-5px) !important; }
+
+.test-qt {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  color: var(--accent); opacity: .25;
+}
+.test-stars { display: flex; gap: .2rem; margin-bottom: 1.25rem; }
+.test-stars svg { width: 16px; height: 16px; color: var(--warning); fill: var(--warning); }
+.test-txt {
+  color: var(--g300);
+  font-size: .95rem; line-height: 1.8;
+  margin-bottom: 1.75rem;
+}
+.test-author { display: flex; align-items: center; gap: 1rem; }
+.av {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--g-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .95rem;
+  flex-shrink: 0;
+}
+.av-info h4 { font-size: .95rem; color: #fff; margin-bottom: .2rem; }
+.av-info p { font-size: .8rem; color: var(--g500); }
+
+/* ═══════════════════════════════════════════
+   SEÇÃO: COMO FUNCIONA
+═══════════════════════════════════════════ */
+.how-sec { background: var(--primary); }
+
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 2rem;
+  position: relative;
+}
+/* Linha conectora entre steps */
+.how-steps::before {
+  content: '';
+  position: absolute;
+  top: 39px;
+  left: calc(12.5% + 4px);
+  right: calc(12.5% + 4px);
+  height: 2px;
+  background: linear-gradient(90deg,var(--accent),rgba(0,102,255,.2));
+  opacity: .3;
+  z-index: 0;
+}
+
+.how-step {
+  text-align: center;
+  position: relative; z-index: 1;
+  opacity: 0; transform: translateY(24px);
+}
+.how-n {
+  width: 78px; height: 78px;
+  background: var(--g-accent);
+  border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1.9rem; font-weight: 800;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 8px 28px rgba(0,102,255,.3);
+  position: relative;
+  transition: transform var(--transition);
+}
+.how-step:hover .how-n { transform: scale(1.1) rotate(3deg); }
+
+/* Anel pulsante ao redor do número */
+.how-n::after {
+  content: '';
+  position: absolute; inset: -5px;
+  border-radius: 26px;
+  border: 2px solid var(--accent);
+  opacity: .25;
+  animation: pring 2.4s ease-in-out infinite;
+}
+.how-step:nth-child(2) .how-n::after { animation-delay: .6s; }
+.how-step:nth-child(3) .how-n::after { animation-delay: 1.2s; }
+.how-step:nth-child(4) .how-n::after { animation-delay: 1.8s; }
+
+.how-step h4 { font-size: 1.05rem; margin-bottom: .6rem; color: #fff; }
+.how-step p { color: var(--g300); font-size: .88rem; line-height: 1.6; }
+
+/* ═══════════════════════════════════════════
+   SEÇÃO: CTA FINAL
+═══════════════════════════════════════════ */
+.cta-sec {
+  background: linear-gradient(135deg,var(--primary-light) 0%,var(--primary) 100%);
+  position: relative; overflow: hidden;
+}
+.cta-sec::before {
+  content: '';
+  position: absolute; top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle,rgba(0,102,255,.07) 0%,transparent 50%);
+  animation: spin 35s linear infinite;
+  pointer-events: none;
+}
+
+.cta-body { position: relative; z-index: 1; text-align: center; max-width: 680px; margin: 0 auto; }
+.cta-ttl { font-size: clamp(1.8rem,3.5vw,2.8rem); margin-bottom: 1rem; color: #fff; letter-spacing: -.03em; }
+.cta-sub { font-size: 1.05rem; color: var(--g400); margin-bottom: 2rem; }
+
+.urgency {
+  background: rgba(239,68,68,.08);
+  border: 1px solid rgba(239,68,68,.25);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.5rem;
+  margin-bottom: 2rem;
+  display: inline-flex; align-items: center; gap: .85rem;
+}
+.urgency svg { color: var(--danger); flex-shrink: 0; animation: pulse 2s ease-in-out infinite; }
+.urgency span { color: #fca5a5; font-weight: 500; font-size: .92rem; }
+
+.cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: var(--g900);
+  padding: 4rem 2rem 2rem;
+  border-top: 1px solid rgba(255,255,255,.05);
+}
+.ft-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 3rem;
+}
+.ft-brand p { color: var(--g500); margin-top: .85rem; font-size: .9rem; line-height: 1.65; }
+.ft-social { display: flex; gap: .75rem; margin-top: 1.5rem; }
+.soc {
+  width: 42px; height: 42px;
+  background: rgba(255,255,255,.05);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--g400);
+  transition: all var(--transition);
+}
+.soc:hover { background: var(--accent); color: #fff; transform: translateY(-3px); }
+
+.ft-col h4 { font-size: .95rem; color: #fff; margin-bottom: 1.25rem; }
+.ft-col ul { list-style: none; }
+.ft-col li { margin-bottom: .65rem; }
+.ft-col a { color: var(--g500); font-size: .88rem; transition: color var(--transition); }
+.ft-col a:hover { color: var(--accent); }
+
+.ft-bot {
+  max-width: 1200px; margin: 0 auto;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255,255,255,.05);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.ft-bot p { color: var(--g600); font-size: .82rem; }
+
+/* ═══════════════════════════════════════════
+   WHATSAPP FLUTUANTE
+═══════════════════════════════════════════ */
+.wa-float { position: fixed; bottom: 2rem; right: 2rem; z-index: 999; }
+.wa-btn {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg,#25d366,#1da851);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  /* box-shadow estático — sem animação nele */
+  box-shadow: 0 4px 22px rgba(37,211,102,.4);
+  transition: transform var(--transition);
+  position: relative;
+}
+/* Pulso via pseudo-elemento com opacity — GPU-friendly */
+.wa-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 4px 38px rgba(37,211,102,.65);
+  opacity: 0;
+  animation: wapulse 2.5s ease-in-out infinite;
+}
+.wa-btn:hover { transform: scale(1.12); }
+.wa-btn::before {
+  content: '';
+  position: absolute; inset: -8px;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  opacity: 0;
+  animation: waripple 2.5s ease-out infinite;
+}
+.wa-tip {
+  position: absolute; right: 72px; top: 50%;
+  transform: translateY(-50%);
+  background: #fff; color: var(--g800);
+  padding: .5rem 1rem;
+  border-radius: 8px;
+  font-size: .82rem; font-weight: 500;
+  white-space: nowrap;
+  opacity: 0; visibility: hidden;
+  transition: all var(--transition);
+  box-shadow: 0 10px 28px rgba(0,0,0,.2);
+}
+.wa-btn:hover .wa-tip { opacity: 1; visibility: visible; right: 76px; }
+
+/* ═══════════════════════════════════════════
+   MOBILE MENU (MELHORADO com overlay)
+═══════════════════════════════════════════ */
+.mob-overlay {
+  position: fixed; inset: 0;
+  background: rgba(8,17,31,.6);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+.mob-overlay.open { opacity: 1; visibility: visible; }
+
+.mob-menu {
+  position: fixed;
+  top: 0; right: 0;
+  width: min(340px, 85vw);
+  height: 100%;
+  background: var(--primary-light);
+  border-left: 1px solid var(--border);
+  z-index: 1001;
+  display: flex; flex-direction: column;
+  padding: 5rem 2rem 2rem;
+  gap: .5rem;
+  transform: translateX(100%);
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+.mob-menu.open { transform: translateX(0); }
+.mob-menu a {
+  color: var(--g300);
+  font-size: 1.05rem; font-weight: 500;
+  padding: .85rem 1rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+.mob-menu a:hover { color: #fff; background: var(--surface); }
+.mob-menu .btn-p { margin-top: 1rem; justify-content: center; color: #fff; }
+
+.mob-close {
+  position: absolute; top: 1.25rem; right: 1.25rem;
+  background: rgba(255,255,255,.08); border: none; color: #fff;
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.mob-close:hover { background: rgba(255,255,255,.15); }
+
+/* ── WILL-CHANGE: promove para GPU layer elementos que vão animar ── */
+.pain-card, .diff-card, .biz-card, .test-card,
+.p-card, .how-step, .step, .sol-vis,
+.btn-p, .btn-s, .btn-wa, .nav-cta,
+.title-line, #hbadge, #hsub, #hctas, #hstats {
+  will-change: transform, opacity;
+}
+/* Remove will-change depois que a animação acabou via JS (ver script) */
+.anim-done { will-change: auto; }
+
+/* ── HOVER GLOW sem repaint: usa pseudo-elemento com opacity ────── */
+/* Em vez de animar box-shadow (repaint), anima opacity de uma sombra pré-existente */
+.pain-card,
+.diff-card,
+.biz-card,
+.test-card {
+  isolation: isolate;
+}
+.pain-card::after,
+.diff-card::after,
+.biz-card::after,
+.test-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 40px rgba(0,102,255,.35);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.pain-card:hover::after,
+.diff-card:hover::after,
+.biz-card:hover::after,
+.test-card:hover::after { opacity: 1; }
+@keyframes bounce {
+  0%,20%,50%,80%,100% { transform: translateX(-50%) translateY(0); }
+  40% { transform: translateX(-50%) translateY(-10px); }
+  60% { transform: translateX(-50%) translateY(-5px); }
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; } 50% { opacity: .4; }
+}
+@keyframes pring {
+  0% { transform: scale(1); opacity: .25; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+@keyframes wapulse {
+  0%,100% { opacity: 0; }
+  50%      { opacity: 1; }
+}
+@keyframes waripple {
+  0% { transform: scale(1); opacity: .5; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes rpl {
+  to { transform: scale(5); opacity: 0; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-16px); }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVO
+═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .sol-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .sol-vis { order: -1; transform: none; opacity: 0; }
+  .how-steps { grid-template-columns: repeat(2,1fr); }
+  .how-steps::before { display: none; }
+  .ft-grid { grid-template-columns: repeat(2,1fr); gap: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: .85rem 1.25rem; }
+  .nav-links, .nav-cta { display: none; }
+  .mob-btn { display: flex; }
+
+  .hero { padding: 5rem 1.5rem 3rem; }
+  .hero-stats { gap: 2rem; }
+  .stat-num { font-size: 2rem; }
+
+  section { padding: 4rem 1.5rem; }
+
+  .price-grid { grid-template-columns: 1fr; }
+  .test-grid { grid-template-columns: 1fr; }
+  .how-steps { grid-template-columns: 1fr; gap: 2.5rem; }
+  .ft-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .ft-bot { flex-direction: column; text-align: center; }
+
+  .wa-float { bottom: 1.25rem; right: 1.25rem; }
+  .wa-tip { display: none; }
+
+  .sol-badge { bottom: -14px; right: -10px; }
+  .p-card.enzo { transform: none !important; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { letter-spacing: -.02em; }
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .hero-ctas a { text-align: center; justify-content: center; }
+  .cta-btns { flex-direction: column; align-items: stretch; }
+  .cta-btns a { text-align: center; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── CURSOR ── -->
+<div id="cur" aria-hidden="true"></div>
+<div id="cur-ring" aria-hidden="true"></div>
+
+<!-- ── PROGRESS BAR ── -->
+<div id="pbar" role="progressbar" aria-hidden="true"></div>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Navegação principal">
+  <div class="nav-wrap">
+    <a href="#inicio" class="logo" aria-label="Enzo Sales - Início">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Enzo<span>Sales</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#problema">O Problema</a></li>
+      <li><a href="#solucao">Solução</a></li>
+      <li><a href="#negocio">Seu Negócio</a></li>
+      <li><a href="#diferenciais">Diferenciais</a></li>
+      <li><a href="#preco">Preço</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+    </ul>
+    <a href="#contato" class="nav-cta">Quero Minha Landing Page</a>
+    <button class="mob-btn" id="mobToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobMenu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ── MOBILE OVERLAY ── -->
+<div class="mob-overlay" id="mobOverlay" aria-hidden="true"></div>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mob-menu" id="mobMenu" role="dialog" aria-label="Menu de navegação" aria-modal="true">
+  <button class="mob-close" id="mobClose" aria-label="Fechar menu">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="#problema">O Problema</a>
+  <a href="#solucao">Solução</a>
+  <a href="#negocio">Seu Negócio</a>
+  <a href="#diferenciais">Diferenciais</a>
+  <a href="#preco">Preço</a>
+  <a href="#depoimentos">Depoimentos</a>
+  <a href="#contato" class="btn-p">Quero Minha Landing Page</a>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section class="hero" id="inicio" aria-label="Seção principal">
+  <canvas id="pcanvas" aria-hidden="true"></canvas>
+  <div class="hero-body">
+    <div class="hero-badge" id="hbadge" role="note">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+      Método "Você Define, Eu Entrego Resultado" — Prévia grátis
+    </div>
+    <h1 class="hero-title" id="htitle">
+      <span class="title-line">Sua Landing Page que Vende</span><br>
+      <span class="title-line">24h por Dia</span><br>
+      por Apenas <span class="hl">R$500</span>
+    </h1>
+    <p class="hero-sub" id="hsub">
+      Você define exatamente como quer — cores, fontes, tom de voz e imagens. Eu crio do zero uma landing page profissional, otimizada para converter e pronta para publicar em até 7 dias. <strong>Prévia 100% gratuita</strong> antes de pagar qualquer centavo.
+    </p>
+    <div class="hero-ctas" id="hctas">
+      <a href="#contato" class="btn-p mag">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+        Quero Minha Página que Vende Agora
+      </a>
+      <a href="#como-funciona" class="btn-s mag">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        Ver Como Funciona
+      </a>
+    </div>
+    <div class="hero-stats" id="hstats" role="list">
+      <div class="stat-item" role="listitem">
+        <span class="stat-num" data-t="150" data-s="+">0+</span>
+        <span class="stat-lbl">Páginas Entregues</span>
+      </div>
+      <div class="stat-item" role="listitem">
+        <span class="stat-num" data-t="98" data-s="%">0%</span>
+        <span class="stat-lbl">Clientes Satisfeitos</span>
+      </div>
+      <div class="stat-item" role="listitem">
+        <span class="stat-num" data-t="7" data-s=" dias">0 dias</span>
+        <span class="stat-lbl">Prazo Médio</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PROBLEMA
+══════════════════════════════════════════════ -->
+<section class="pain-sec" id="problema">
+  <div class="cnt">
+    <div class="sec-hdr">
+      <span class="sec-tag">O Problema</span>
+      <h2 class="sec-ttl">Você já se identificou?</h2>
+      <p class="sec-sub">Milhares de empreendedores perdem vendas todo dia por causa de uma página fraca</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-ico" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        </div>
+        <h3>Você perde dinheiro todo dia</h3>
+        <p>Agências cobram R$1.000–R$4.000 por uma página simples. Enquanto isso, seus concorrentes já estão captando clientes 24h por dia e você fica parado.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-ico" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3>Sem personalidade</h3>
+        <p>Templates genéricos não transmitem a essência da sua marca. Você fica igual a todos os concorrentes, sem destacar seu diferencial.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-ico" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+        </div>
+        <h3>Página bonita, mas zero vendas</h3>
+        <p>Design bonito não basta. Falta copy persuasivo, gatilhos mentais e estratégia de conversão. O visitante entra, olha e sai sem comprar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SOLUÇÃO
+══════════════════════════════════════════════ -->
+<section class="sol-sec" id="solucao">
+  <div class="cnt">
+    <div class="sec-hdr">
+      <span class="sec-tag">A Solução</span>
+      <h2 class="sec-ttl">Método "Você Define, Eu Transformo em Vendas"</h2>
+      <p class="sec-sub">Um processo exclusivo onde você tem controle total do visual e eu cuido da estratégia que realmente converte</p>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-c">
+            <h4>Você Define o Estilo</h4>
+            <p>Escolha as cores, fontes, imagens e o tom de voz que representam sua marca. Quer algo moderno? Clássico? Irreverente? A decisão é sua.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-c">
+            <h4>Eu Aplico Estratégia de Conversão</h4>
+            <p>Uso copywriting persuasivo, psicologia de vendas, layout mobile-first e elementos comprovados que aumentam em até 3x a taxa de conversão. Não é só design bonito — é uma máquina de captar clientes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-c">
+            <h4>Você Aprova a Prévia</h4>
+            <p>Receba uma prévia completa da sua página antes de pagar qualquer centavo. Só paga quando estiver 100% satisfeito.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-c">
+            <h4>Paga e Recebe Tudo</h4>
+            <p>Após aprovação, faça o pagamento seguro e receba sua landing page pronta para publicar e começar a converter imediatamente.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sol-vis" id="solvis">
+        <div class="sol-card">
+          <div class="sol-row">
+            <div class="sol-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            </div>
+            <div>
+              <p class="sol-row-lbl">Paleta de Cores</p>
+              <p class="sol-row-val">Você escolhe — nós executamos</p>
+            </div>
+          </div>
+          <div class="sol-row">
+            <div class="sol-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </div>
+            <div>
+              <p class="sol-row-lbl">Tipografia</p>
+              <p class="sol-row-val">Fontes alinhadas à sua marca</p>
+            </div>
+          </div>
+          <div class="sol-row">
+            <div class="sol-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div>
+              <p class="sol-row-lbl">Estilo Visual</p>
+              <p class="sol-row-val">Moderno, Clássico ou Arrojado</p>
+            </div>
+          </div>
+          <div class="sol-row">
+            <div class="sol-ico" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <p class="sol-row-lbl">Tom de Voz</p>
+              <p class="sol-row-val">Confiante, Técnico ou Descontraído</p>
+            </div>
+          </div>
+          <p class="sol-note">Resultado: uma página única, alinhada 100% com sua marca e projetada para <strong style="color:#fff">vender</strong>, não só impressionar.</p>
+          <div class="sol-badge">
+            <div class="price">R$500</div>
+            <div class="lbl">Investimento Único</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     NEGÓCIO
+══════════════════════════════════════════════ -->
+<section class="biz-sec" id="negocio">
+  <div class="cnt">
+    <div class="sec-hdr">
+      <span class="sec-tag">Seu Negócio</span>
+      <h2 class="sec-ttl">Como uma Landing Page Pode Alavancar Seu Negócio</h2>
+      <p class="sec-sub">Uma página bem construída não é custo — é o seu melhor vendedor trabalhando 24h por dia, 7 dias por semana, sem salário</p>
+    </div>
+    <div class="biz-grid">
+      <div class="biz-card">
+        <div class="biz-num" aria-hidden="true">01</div>
+        <div class="biz-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>Transforma visitantes em clientes pagantes</h3>
+        <p>Landing pages otimizadas convertem até <strong>3x mais</strong> que sites comuns. Cada real investido em tráfego volta multiplicado em vendas.</p>
+        <div class="biz-stat"><div class="biz-sn">3x</div><div class="biz-sl">mais conversão<br>vs. site genérico</div></div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-num" aria-hidden="true">02</div>
+        <div class="biz-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>Vendedor 24/7 Sem Pausas</h3>
+        <p>Enquanto você dorme, sua landing page continua captando leads, apresentando sua oferta e fechando vendas no piloto automático.</p>
+        <div class="biz-stat"><div class="biz-sn">24h</div><div class="biz-sl">trabalhando por você<br>todos os dias</div></div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-num" aria-hidden="true">03</div>
+        <div class="biz-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+        <h3>Faz seu anúncio render muito mais</h3>
+        <p>Com a página certa, o mesmo orçamento de tráfego gera <strong>60% menos custo por lead</strong>. Seu dinheiro trabalha de verdade.</p>
+        <div class="biz-stat"><div class="biz-sn">-60%</div><div class="biz-sl">custo por lead<br>com tráfego pago</div></div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-num" aria-hidden="true">04</div>
+        <div class="biz-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Constrói Autoridade e Confiança</h3>
+        <p>Uma presença digital profissional transmite credibilidade instantânea. Seus clientes julgam sua empresa pela primeira impressão online.</p>
+        <div class="biz-stat"><div class="biz-sn">+75%</div><div class="biz-sl">percepção de<br>confiança no negócio</div></div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-num" aria-hidden="true">05</div>
+        <div class="biz-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Acelera o Ciclo de Vendas</h3>
+        <p>Com toda a informação estrategicamente organizada, o visitante chega à decisão de compra muito mais rápido. Menos objeções, mais fechamentos.</p>
+        <div class="biz-stat"><div class="biz-sn">2x</div><div class="biz-sl">mais rápido no<br>fechamento de vendas</div></div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-num" aria-hidden="true">06</div>
+        <div class="biz-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Paga-se sozinho em 1 venda</h3>
+        <p>Com apenas <strong>1 venda extra por mês</strong> você já recupera os R$500 e começa a lucrar. A maioria dos clientes recupera o investimento na primeira semana.</p>
+        <div class="biz-stat"><div class="biz-sn">1</div><div class="biz-sl">venda extra já paga<br>o investimento</div></div>
+      </div>
+    </div>
+    <div class="biz-cta" id="bizcta">
+      <p style="color:var(--g300);margin-bottom:1.5rem;font-size:1rem">Pronto para transformar visitantes em clientes?</p>
+      <a href="#contato" class="btn-p mag">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Quero Alavancar Meu Negócio Agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     DIFERENCIAIS
+══════════════════════════════════════════════ -->
+<section class="diff-sec" id="diferenciais">
+  <div class="cnt">
+    <div class="sec-hdr">
+      <span class="sec-tag">Por Que Me Escolher</span>
+      <h2 class="sec-ttl">Por que empreendedores estão me escolhendo</h2>
+      <p class="sec-sub">Cada detalhe pensado para entregar o máximo de valor ao seu negócio</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="diff-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
+        <h3>Personalização total + estratégia de vendas</h3>
+        <p>Você decide o visual. Eu cuido para que o texto e o layout convençam o visitante a comprar ou deixar o contato.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Zero risco — Prévia grátis antes de pagar</h3>
+        <p>Você recebe a página completa pronta para testar. Só paga depois de aprovar. Se não amar, não paga nada.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Preço Justo</h3>
+        <p>Por apenas R$500 você tem uma landing page profissional. O mercado cobra o dobro ou mais por trabalhos semelhantes.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Entrega Rápida</h3>
+        <p>Seu projeto pronto em até 7 dias úteis. Nada de esperar meses por uma simples landing page. Agilidade sem perder qualidade.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+        <h3>Suporte Dedicado</h3>
+        <p>Atendimento personalizado do início ao fim. Tire dúvidas, solicite ajustes e tenha acompanhamento em todo o processo.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <h3>Segurança Garantida</h3>
+        <p>Pagamento só após aprovação da prévia. Código limpo, otimizado e pronto para publicar em qualquer hospedagem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PREÇO
+══════════════════════════════════════════════ -->
+<section class="price-sec" id="preco">
+  <div class="cnt">
+    <div class="sec-hdr">
+      <span class="sec-tag">Comparativo de Preço</span>
+      <h2 class="sec-ttl">Quanto Custa uma Landing Page Profissional?</h2>
+      <p class="sec-sub">Veja a diferença entre o mercado tradicional e o método Enzo Sales</p>
+    </div>
+    <div class="price-grid">
+      <div class="p-card market">
+        <h3>Mercado Tradicional</h3>
+        <div class="p-price">R$1.000<span> a R$4.000+</span></div>
+        <ul class="p-feats" role="list">
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Processo demorado (30+ dias)</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Pouca personalização</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Templates genéricos</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Pagamento antecipado</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Sem prévia garantida</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Taxas extras por ajustes</li>
+        </ul>
+      </div>
+      <div class="p-card enzo">
+        <h3>Enzo Sales</h3>
+        <div class="p-price">R$500</div>
+        <ul class="p-feats" role="list">
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Entrega em até 7 dias</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Personalização total</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Design exclusivo</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Pague só após aprovar</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Prévia 100% gratuita</li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Ajustes inclusos</li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <div class="save-badge" role="note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg>
+        <span>Economia de até 87% comparado ao mercado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     DEPOIMENTOS
+══════════════════════════════════════════════ -->
+<section class="test-sec" id="depoimentos">
+  <div class="cnt">
+    <div class="sec-hdr">
+      <span class="sec-tag">Prova Social</span>
+      <h2 class="sec-ttl">O Que Meus Clientes Dizem</h2>
+      <p class="sec-sub">Histórias reais de empreendedores que transformaram sua presença online</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-qt" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg></div>
+        <div class="test-stars" aria-label="5 estrelas">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="test-txt">"Fiquei impressionado com a qualidade! Paguei metade do que uma agência cobraria e recebi uma página muito superior. A prévia antes do pagamento me deu total segurança."</p>
+        <div class="test-author">
+          <div class="av" aria-hidden="true">MR</div>
+          <div class="av-info"><h4>Marcos Ribeiro</h4><p>Consultor de Marketing Digital</p></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-qt" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg></div>
+        <div class="test-stars" aria-label="5 estrelas">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="test-txt">"Enzo conseguiu captar perfeitamente a essência da minha marca. A landing page ficou exatamente como eu imaginei, com um design moderno que converte muito bem."</p>
+        <div class="test-author">
+          <div class="av" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)" aria-hidden="true">CL</div>
+          <div class="av-info"><h4>Carolina Lima</h4><p>Fundadora, Studio Beleza</p></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-qt" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg></div>
+        <div class="test-stars" aria-label="5 estrelas">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="test-txt">"Rapidez e profissionalismo! Em 5 dias minha página estava pronta e já estou recebendo leads qualificados. O retorno sobre o investimento foi imediato."</p>
+        <div class="test-author">
+          <div class="av" style="background:linear-gradient(135deg,#10b981,#059669)" aria-hidden="true">RF</div>
+          <div class="av-info"><h4>Rafael Ferreira</h4><p>Personal Trainer</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     COMO FUNCIONA
+══════════════════════════════════════════════ -->
+<section class="how-sec" id="como-funciona">
+  <div class="cnt">
+    <div class="sec-hdr">
+      <span class="sec-tag">Processo Simples</span>
+      <h2 class="sec-ttl">Como Funciona em 4 Passos</h2>
+      <p class="sec-sub">Um processo transparente e sem complicações do início ao fim</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-n" aria-hidden="true">1</div>
+        <h4>Você Define o Estilo</h4>
+        <p>Escolha cores, fontes, imagens e descreva como quer sua página</p>
+      </div>
+      <div class="how-step">
+        <div class="how-n" aria-hidden="true">2</div>
+        <h4>Enzo Cria</h4>
+        <p>Desenvolvo sua landing page com base nas suas especificações</p>
+      </div>
+      <div class="how-step">
+        <div class="how-n" aria-hidden="true">3</div>
+        <h4>Você Aprova</h4>
+        <p>Receba a prévia gratuita e solicite ajustes se necessário</p>
+      </div>
+      <div class="how-step">
+        <div class="how-n" aria-hidden="true">4</div>
+        <h4>Paga e Recebe</h4>
+        <p>Faça o pagamento seguro e receba seus arquivos prontos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CTA FINAL
+══════════════════════════════════════════════ -->
+<section class="cta-sec" id="contato">
+  <div class="cnt">
+    <div class="cta-body">
+      <h2 class="cta-ttl">Pronto para ter uma página que vende enquanto você dorme?</h2>
+      <p class="cta-sub">Não perca mais dinheiro com tráfego que não converte. Em até 7 dias você terá sua máquina de vendas online.</p>
+      <div class="urgency" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Só 4 vagas restantes este mês — garanta a sua!</span>
+      </div>
+      <div class="cta-btns">
+        <a href="https://wa.me/5533997036672?text=Ol%C3%A1%20Enzo!%20Quero%20uma%20landing%20page%20profissional.%20Pode%20me%20enviar%20mais%20informa%C3%A7%C3%B5es%3F"
+           class="btn-wa mag" target="_blank" rel="noopener noreferrer" aria-label="Falar com Enzo no WhatsApp">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Falar com Enzo agora — Prévia Gratuita
+        </a>
+        <a href="mailto:salesenzop81190@gmail.com" class="btn-s mag" aria-label="Enviar email para contato@enzosales.com.br">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Enviar E-mail
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a href="#inicio" class="logo" aria-label="Enzo Sales - Voltar ao início">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Enzo<span>Sales</span>
+      </a>
+      <p>Transformando suas ideias em landing pages de alta conversão. Design profissional, preço justo, resultado garantido.</p>
+      <div class="ft-social">
+        <a href="https://www.instagram.com/enzolpages?utm_source=qr&igsh=MXcyc3U0aXhpdnN1Mw==" class="soc" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+
+        <a href="https://wa.me/5533997036672" class="soc" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </a>
+        <a href="mailto:salesenzop81190@gmail.com" class="soc" aria-label="E-mail">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#problema">O Problema</a></li>
+        <li><a href="#solucao">Solução</a></li>
+        <li><a href="#negocio">Seu Negócio</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#preco">Preços</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#como-funciona">Como Funciona</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="mailto:salesenzop81190@gmail.com">salesenzop81190@gmail.com</a></li>
+        <li><a href="https://wa.me/5533997036672" target="_blank" rel="noopener noreferrer">+55 33 9703-6672</a></li>
+        <li><a href="#inicio">Minas Gerais, BR</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p>&copy; 2026 Enzo Sales. Todos os direitos reservados.</p>
+    <p>Desenvolvido com
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="#0066ff" stroke="#0066ff" stroke-width="1" style="vertical-align:middle;margin:0 2px" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      e muito código
+    </p>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FLUTUANTE ── -->
+<div class="wa-float">
+  <a href="https://wa.me/5533997036672?text=Ol%C3%A1%20Enzo!%20Quero%20uma%20landing%20page%20profissional.%20Pode%20me%20enviar%20mais%20informa%C3%A7%C3%B5es%3F"
+     class="wa-btn" target="_blank" rel="noopener noreferrer" aria-label="Falar com Enzo no WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    <span class="wa-tip">Fale comigo no WhatsApp</span>
+  </a>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  // ── Referências DOM ──────────────────────────────────────────
+  var navbar    = document.getElementById('navbar');
+  var pbar      = document.getElementById('pbar');
+  var cur       = document.getElementById('cur');
+  var curRing   = document.getElementById('cur-ring');
+  var mobToggle = document.getElementById('mobToggle');
+  var mobMenu   = document.getElementById('mobMenu');
+  var mobOverlay= document.getElementById('mobOverlay');
+  var mobClose  = document.getElementById('mobClose');
+  var pcanvas   = document.getElementById('pcanvas');
+
+  // ── Detecção de dispositivo touch ───────────────────────────
+  // CORRIGIDO: cursor customizado apenas em desktop (não touch)
+  var isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!isTouch && cur && curRing) {
+    document.body.classList.add('has-custom-cursor');
+    var mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; });
+
+    // Loop de animação do cursor (ring com lag)
+    (function tickCursor() {
+      rx += (mx - rx) * 0.13;
+      ry += (my - ry) * 0.13;
+      cur.style.left  = mx + 'px';
+      cur.style.top   = my + 'px';
+      curRing.style.left = rx + 'px';
+      curRing.style.top  = ry + 'px';
+      requestAnimationFrame(tickCursor);
+    })();
+
+    // Grow state em elementos interativos
+    // CORRIGIDO: usa classes CSS em vez de manipular style.cursor
+    document.querySelectorAll('a, button, .diff-card, .pain-card, .biz-card, .test-card').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { document.body.classList.add('cursor-grow'); });
+      el.addEventListener('mouseleave', function () { document.body.classList.remove('cursor-grow'); });
+    });
+  }
+
+  // ── Scroll — único listener com rAF throttle ─────────────────
+  var scrollPending = false;
+  function onScroll() {
+    if (scrollPending) return;
+    scrollPending = true;
+    requestAnimationFrame(function () {
+      scrollPending = false;
+      var sy  = window.scrollY;
+      var max = document.body.scrollHeight - window.innerHeight;
+      if (pbar)   pbar.style.width = Math.min(sy / max * 100, 100) + '%';
+      if (navbar) navbar.classList.toggle('scrolled', sy > 50);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ── Navbar active link ────────────────────────────────────────
+  // CORRIGIDO: guarda referências e usa IntersectionObserver (mais eficiente)
+  var navAnchors = document.querySelectorAll('.nav-links a');
+  var sections   = document.querySelectorAll('section[id]');
+
+  if ('IntersectionObserver' in window && navAnchors.length) {
+    var ioOptions = { rootMargin: '-40% 0px -55% 0px' };
+    var activeId  = '';
+    var ioNav = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          activeId = entry.target.id;
+          navAnchors.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+          });
+        }
+      });
+    }, ioOptions);
+    sections.forEach(function (s) { ioNav.observe(s); });
+  }
+
+  // ── Mobile menu ───────────────────────────────────────────────
+  // CORRIGIDO: overlay + aria-expanded + fecha ao clicar em link
+  function openMenu() {
+    mobMenu.classList.add('open');
+    mobOverlay.classList.add('open');
+    mobOverlay.removeAttribute('aria-hidden');
+    mobToggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    mobMenu.classList.remove('open');
+    mobOverlay.classList.remove('open');
+    mobOverlay.setAttribute('aria-hidden', 'true');
+    mobToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  if (mobToggle)  mobToggle.addEventListener('click', openMenu);
+  if (mobClose)   mobClose.addEventListener('click', closeMenu);
+  if (mobOverlay) mobOverlay.addEventListener('click', closeMenu);
+  mobMenu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+
+  // ── Partículas — versão otimizada ────────────────────────────
+  if (pcanvas && pcanvas.getContext && !prefersReducedMotion) {
+    var ctx = pcanvas.getContext('2d');
+    var pts = [], rafId = null;
+    var mouseX = -9999, mouseY = -9999;
+
+    // Cap de FPS: partículas rodam a 30fps max (não 60) — economiza 50% de CPU
+    var FPS_INTERVAL = 1000 / 30;
+    var lastTime = 0;
+
+    // Partículas reduzidas: 40 desktop, 18 mobile — ainda bonito, muito mais leve
+    var N_DESKTOP = 40, N_MOBILE = 18;
+    // Distância de conexão reduzida: menos linhas = menos draws
+    var CONNECT_DIST = 90, CONNECT_DIST_SQ = 90 * 90;
+    // Distância de repulsão do mouse
+    var REPEL_DIST = 220, REPEL_DIST_SQ = 220 * 220;
+
+    function resize() {
+      pcanvas.width  = window.innerWidth;
+      pcanvas.height = window.innerHeight;
+    }
+
+    function Particle() { this.reset(); }
+    Particle.prototype.reset = function () {
+      this.x  = Math.random() * pcanvas.width;
+      this.y  = Math.random() * pcanvas.height;
+      this.vx = (Math.random() - .5) * .5;
+      this.vy = (Math.random() - .5) * .5;
+      this.r  = Math.random() * 1.8 + .5;
+      this.op = Math.random() * .45 + .12;
+    };
+    Particle.prototype.tick = function () {
+      // Evita sqrt quando fora do raio — usa distância quadrada primeiro
+      var dx = this.x - mouseX, dy = this.y - mouseY;
+      var dSq = dx * dx + dy * dy;
+      if (dSq < REPEL_DIST_SQ && dSq > 1) {
+        var dist  = Math.sqrt(dSq);
+        var force = (REPEL_DIST - dist) / REPEL_DIST * 1.1;
+        this.vx  += (dx / dist) * force;
+        this.vy  += (dy / dist) * force;
+      }
+      this.vx *= .96; this.vy *= .96;
+      this.x  += this.vx; this.y += this.vy;
+      if (this.x < -10 || this.x > pcanvas.width + 10 ||
+          this.y < -10 || this.y > pcanvas.height + 10) { this.reset(); }
+    };
+
+    function initParticles() {
+      var n = window.innerWidth < 768 ? N_MOBILE : N_DESKTOP;
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push(new Particle());
+    }
+
+    function drawParticles(ts) {
+      rafId = requestAnimationFrame(drawParticles);
+      // Throttle: pula frame se ainda não passou 1/30s
+      if (ts - lastTime < FPS_INTERVAL) return;
+      lastTime = ts;
+
+      ctx.clearRect(0, 0, pcanvas.width, pcanvas.height);
+      var len = pts.length;
+
+      // Batch: separa update de draw para melhor cache locality
+      for (var i = 0; i < len; i++) pts[i].tick();
+
+      // Draw pontos — um único beginPath por ponto
+      ctx.fillStyle = 'rgba(0,102,255,.35)';
+      for (var i = 0; i < len; i++) {
+        ctx.beginPath();
+        ctx.arc(pts[i].x, pts[i].y, pts[i].r, 0, 6.283);
+        ctx.fill();
+      }
+
+      // Draw linhas — batch: um único beginPath, muitos moveTo/lineTo
+      ctx.strokeStyle = 'rgba(0,102,255,.08)';
+      ctx.lineWidth   = .5;
+      ctx.beginPath();
+      for (var i = 0; i < len; i++) {
+        for (var j = i + 1; j < len; j++) {
+          var ddx = pts[i].x - pts[j].x, ddy = pts[i].y - pts[j].y;
+          if (ddx * ddx + ddy * ddy < CONNECT_DIST_SQ) {
+            ctx.moveTo(pts[i].x, pts[i].y);
+            ctx.lineTo(pts[j].x, pts[j].y);
+          }
+        }
+      }
+      ctx.stroke(); // 1 stroke() para todas as linhas em vez de N²
+    }
+
+    resize(); initParticles();
+    rafId = requestAnimationFrame(drawParticles);
+
+    // Throttle resize: evita reinit a cada pixel redimensionado
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { resize(); initParticles(); }, 200);
+    }, { passive: true });
+
+    // Throttle mousemove: atualiza posição no máximo 1x por frame
+    var mousePending = false;
+    document.addEventListener('mousemove', function (e) {
+      if (!mousePending) {
+        mousePending = true;
+        requestAnimationFrame(function () {
+          mouseX = e.clientX; mouseY = e.clientY;
+          mousePending = false;
+        });
+      }
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { cancelAnimationFrame(rafId); rafId = null; }
+      else if (!rafId) { lastTime = 0; rafId = requestAnimationFrame(drawParticles); }
+    });
+  }
+
+  // ── GSAP ──────────────────────────────────────────────────────
+  if (typeof gsap === 'undefined') {
+    // Fallback: mostra tudo se GSAP não carregar
+    ['#hbadge','#hsub','#hctas','#hstats'].forEach(function(sel){
+      var el = document.querySelector(sel);
+      if (el) { el.style.opacity = '1'; el.style.transform = 'none'; }
+    });
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Define estado inicial dos elementos hero (só os que o CSS não cobre)
+  gsap.set('#hbadge', { opacity: 0, y: 12 });
+  gsap.set('#hsub',   { opacity: 0, y: 12 });
+  gsap.set('#hctas',  { opacity: 0, y: 12 });
+  gsap.set('#hstats', { opacity: 0, y: 12 });
+  // .title-line: 100% controlado pelo CSS — GSAP não toca
+
+  // Hero entrance (sem title-line — CSS já faz)
+  var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+  tl.to('#hbadge', { opacity: 1, y: 0, duration: .75, ease: 'back.out(2)' })
+    .to('#hsub',   { opacity: 1, y: 0, duration: .7 }, '-.3')
+    .to('#hctas',  { opacity: 1, y: 0, duration: .6, ease: 'back.out(1.6)' }, '-.35')
+    .to('#hstats', { opacity: 1, y: 0, duration: .55 }, '-.3');
+
+  // Parallax canvas
+  gsap.to('#pcanvas', {
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.5 },
+    y: 150, ease: 'none'
+  });
+
+  // Section headers
+  gsap.utils.toArray('.sec-tag').forEach(function (el) {
+    gsap.from(el, { scrollTrigger: { trigger: el, start: 'top 87%' }, x: -35, opacity: 0, duration: .65, ease: 'power3.out' });
+  });
+  gsap.utils.toArray('.sec-ttl').forEach(function (el) {
+    gsap.from(el, { scrollTrigger: { trigger: el, start: 'top 84%' }, y: 60, opacity: 0, duration: 1, ease: 'power4.out' });
+  });
+  gsap.utils.toArray('.sec-sub').forEach(function (el) {
+    gsap.from(el, { scrollTrigger: { trigger: el, start: 'top 84%' }, y: 25, opacity: 0, duration: .7, delay: .12 });
+  });
+
+  // Pain cards
+  gsap.utils.toArray('.pain-card').forEach(function (c, i) {
+    gsap.to(c, { scrollTrigger: { trigger: c, start: 'top 87%' }, opacity: 1, y: 0, duration: .85, delay: i * .12, ease: 'power3.out' });
+  });
+
+  // Solution steps + card
+  gsap.utils.toArray('.step').forEach(function (s, i) {
+    gsap.to(s, { scrollTrigger: { trigger: s, start: 'top 87%' }, opacity: 1, x: 0, duration: .8, delay: i * .1, ease: 'power3.out' });
+  });
+  // CORRIGIDO: sol-vis revelado com GSAP; float separado após reveal
+  gsap.to('#solvis', {
+    scrollTrigger: { trigger: '#solvis', start: 'top 78%', onEnter: function () {
+      // Float só começa depois do reveal — sem conflito CSS/GSAP
+      gsap.to('#solvis', { y: -14, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: .5 });
+    }},
+    opacity: 1, x: 0, duration: 1.1, ease: 'power4.out'
+  });
+
+  // Biz + Diff cards
+  gsap.utils.toArray('.diff-card, .biz-card').forEach(function (c, i) {
+    gsap.to(c, { scrollTrigger: { trigger: c, start: 'top 90%' }, opacity: 1, y: 0, scale: 1, duration: .9, delay: i * .07, ease: 'back.out(1.4)' });
+  });
+  gsap.to('#bizcta', { scrollTrigger: { trigger: '#bizcta', start: 'top 87%' }, opacity: 1, y: 0, duration: .85, ease: 'back.out(1.6)' });
+
+  // Pricing
+  gsap.to('.p-card.market', { scrollTrigger: { trigger: '.price-grid', start: 'top 80%' }, opacity: 1, y: 0, duration: .95, ease: 'power3.out' });
+  gsap.to('.p-card.enzo',   { scrollTrigger: { trigger: '.price-grid', start: 'top 80%' }, opacity: 1, y: 0, duration: 1.05, delay: .18, ease: 'back.out(1.8)' });
+
+  // Testimonials
+  gsap.utils.toArray('.test-card').forEach(function (c, i) {
+    gsap.to(c, { scrollTrigger: { trigger: c, start: 'top 87%' }, opacity: 1, y: 0, duration: .85, delay: i * .12, ease: 'power3.out' });
+  });
+
+  // How steps
+  gsap.utils.toArray('.how-step').forEach(function (s, i) {
+    gsap.to(s, { scrollTrigger: { trigger: s, start: 'top 87%' }, opacity: 1, y: 0, duration: .8, delay: i * .13, ease: 'back.out(1.8)' });
+  });
+
+  // ── Counter (CORRIGIDO: sem this.targets — usa closure) ───────
+  ScrollTrigger.create({
+    trigger: '#hstats', start: 'top 78%', once: true,
+    onEnter: function () {
+      document.querySelectorAll('.stat-num').forEach(function (el) {
+        var target  = +el.getAttribute('data-t');
+        var suffix  = el.getAttribute('data-s') || '';
+        var current = { val: 0 };
+        gsap.to(current, {
+          val: target, duration: 2.6, ease: 'power2.out',
+          onUpdate: function () {
+            el.textContent = Math.round(current.val) + suffix;
+          }
+        });
+      });
+    }
+  });
+
+  // ── Botões magnéticos ─────────────────────────────────────────
+  if (!isTouch) {
+    document.querySelectorAll('.mag').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        var r = btn.getBoundingClientRect();
+        gsap.to(btn, { x: (e.clientX - r.left - r.width / 2) * .35, y: (e.clientY - r.top - r.height / 2) * .35, duration: .35, ease: 'power2.out' });
+      });
+      btn.addEventListener('mouseleave', function () {
+        gsap.to(btn, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1.1,.4)' });
+      });
+    });
+  }
+
+  // ── Libera will-change após animação de entrada (economiza memória GPU) ──
+  ScrollTrigger.addEventListener('refresh', function () {
+    // Após todas as animações de scroll serem configuradas,
+    // elementos já visíveis no viewport não precisam mais de will-change
+    setTimeout(function () {
+      document.querySelectorAll('.pain-card, .biz-card, .diff-card, .test-card, .how-step, .step').forEach(function (el) {
+        el.addEventListener('transitionend', function handler() {
+          el.classList.add('anim-done');
+          el.removeEventListener('transitionend', handler);
+        }, { once: true });
+      });
+    }, 3000);
+  });
+
+  // ── Ripple effect nos botões ──────────────────────────────────
+  document.querySelectorAll('.btn-p, .btn-s, .btn-wa').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      var rect = btn.getBoundingClientRect();
+      var sz   = Math.max(rect.width, rect.height);
+      var rpl  = document.createElement('span');
+      rpl.style.cssText = [
+        'position:absolute',
+        'width:' + sz + 'px',
+        'height:' + sz + 'px',
+        'left:' + (e.clientX - rect.left - sz / 2) + 'px',
+        'top:' + (e.clientY - rect.top - sz / 2) + 'px',
+        'background:rgba(255,255,255,.25)',
+        'border-radius:50%',
+        'transform:scale(0)',
+        'animation:rpl .55s ease-out forwards',
+        'pointer-events:none'
+      ].join(';');
+      btn.appendChild(rpl);
+      setTimeout(function () { rpl.remove(); }, 600);
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
